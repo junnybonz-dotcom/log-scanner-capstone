@@ -126,8 +126,33 @@ log-scanner-capstone/
 - Reports matching lines but does not diagnose or repair the underlying issue.
 - Does not continuously monitor new log entries.
 
+## Running with Docker
+
+### Build the image
+
+```bash
+docker build -t log-scanner .
+```
+
+### Run the scanner
+
+```bash
+docker run --rm -v "$PWD/logs:/logs" log-scanner -p ERROR /logs
+```
+
+### Change the search pattern
+
+To search for warnings instead:
+
+```bash
+docker run --rm -v "$PWD/logs:/logs" log-scanner -p WARNING /logs
+```
+
+The Docker image packages the Python runtime and scanner application. The logs directory is mounted at runtime using a bind mount, allowing the container to access log files stored on the host machine.
+
 ## What I Learned
 
 This project helped me combine filesystem traversal, file metadata, text processing, regular expressions, command-line arguments, and exception handling into a reusable Python tool.
 
 It also introduced automated testing and continuous integration, making the application easier to validate across multiple Python versions.
+
